@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="614" viewBox="0 0 920 614" role="img">
+  <title>Research Agent Workspace terminal demo</title>
+  <desc>Actual condensed CLI output for the fictional reading-time study. An external edit blocks publication. The next task recovers the workflow and verifies two assets and zero active locks.</desc>
+  <rect x="2" y="2" width="916" height="610" rx="22" fill="#101C32"/>
+  <rect x="26" y="27" width="7" height="24" rx="3" fill="#8DE5ED"/>
+  <text x="48" y="41" fill="#EDF3FF" font-family="Segoe UI, Helvetica, sans-serif" font-size="20" font-weight="700">Research Agent Workspace</text>
+  <text x="48" y="65" fill="#A9B9D4" font-family="Segoe UI, Helvetica, sans-serif" font-size="14">Recorded CLI run · fictional reading-time study</text>
+  <path d="M28 81H892" stroke="#394A69" stroke-width="1"/>
+  <g font-family="Cascadia Mono, Consolas, Menlo, monospace" font-size="16">
+    <text x="31" y="109" fill="#8DE5ED">$ raws begin --agent Analyst … note.md</text>
+    <text x="54" y="134" fill="#DCE6FF">active · staged note.md</text>
+    <text x="31" y="159" fill="#8DE5ED">$ raws publish ANALYST_TASK --agent Analyst note.md</text>
+    <text x="54" y="184" fill="#DCE6FF">published · sha256 3f15877c9fbd…</text>
+    <text x="31" y="209" fill="#8DE5ED">$ raws finish ANALYST_TASK --agent Analyst …</text>
+    <text x="54" y="234" fill="#DCE6FF">done · handoff: Verify sample count</text>
+    <text x="31" y="259" fill="#8DE5ED">$ raws resume VERIFIER_TASK</text>
+    <text x="54" y="284" fill="#DCE6FF">predecessor handoff: Verify sample count</text>
+    <text x="31" y="309" fill="#8DE5ED">$ raws publish VERIFIER_TASK --agent Verifier note.md</text>
+    <text x="54" y="334" fill="#FFCB93">Conflict: file bytes changed after claim: note.md</text>
+    <text x="31" y="359" fill="#8DE5ED">$ raws finish VERIFIER_TASK --agent Verifier --outcome blocked …</text>
+    <text x="54" y="384" fill="#DCE6FF">blocked · external edit preserved</text>
+    <text x="31" y="409" fill="#8DE5ED">$ raws begin --agent Verifier --after VERIFIER_TASK … note.md</text>
+    <text x="54" y="434" fill="#DCE6FF">active · staged the current file</text>
+    <text x="31" y="459" fill="#8DE5ED">$ raws publish RETRY_TASK --agent Verifier note.md</text>
+    <text x="54" y="484" fill="#DCE6FF">published · sha256 35c8daf56c17…</text>
+    <text x="31" y="509" fill="#8DE5ED">$ raws asset verify</text>
+    <text x="54" y="534" fill="#DCE6FF">ok: True · 2 assets · input: raw/reading.csv</text>
+    <text x="31" y="559" fill="#8DE5ED">$ raws status --limit 0 &amp;&amp; raws locks</text>
+    <text x="54" y="584" fill="#DCE6FF">2 done · 1 blocked · 0 active locks</text>
+  </g>
+</svg>

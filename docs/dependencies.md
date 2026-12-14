@@ -1,6 +1,6 @@
 # Dependencies and licensing
 
-The application source and documentation use MIT. The implementation was written for this repository around a previously tested workflow pattern. The release includes no third-party source files, research data, literature copies, paid assets or code from earlier private projects. The example generates fictional observations from literals in the script.
+The application source, documentation and display assets use MIT. The implementation was written for this repository around a previously tested workflow pattern. The example generates fictional observations. The original SVG logo uses geometric paths, and the other SVG renders the real demo transcript as standalone vector text and shapes. The SVGs use system font fallbacks. The release includes no embedded fonts, third-party artwork, private research data, or source code from earlier private projects.
 
 | Dependency | Where it runs | License review and distribution |
 | --- | --- | --- |

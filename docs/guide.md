@@ -23,6 +23,17 @@ python .local/dist/raws.pyz --root .local/study begin --agent Verifier --after T
 python .local/dist/raws.pyz --root .local/study resume FOLLOW_UP_ID
 ```
 
+Confirm that `resume` includes the predecessor and its handoff. In the second task's stage file, append a line of your choice. Then run:
+
+```console
+python .local/dist/raws.pyz --root .local/study publish FOLLOW_UP_ID --agent Verifier notes/summary.md
+python .local/dist/raws.pyz --root .local/study finish FOLLOW_UP_ID --agent Verifier --summary "Checked the counts"
+python .local/dist/raws.pyz --root .local/study status --limit 0
+python .local/dist/raws.pyz --root .local/study locks
+```
+
+The final report should show both tasks as `done` and an empty lock list.
+
 Use `status TASK_ID` for full task history and `locks` for ownership. A reviewer may run `review TASK_ID --reviewer LabPeer --verdict approved --notes "Checked the reported counts"` after reading the file. The system records the verdict, reviewer label and matching output versions. The review command has no access to a model and does not assess the content.
 
 ## Register evidence
@@ -40,7 +51,8 @@ If another editor saved over the baseline before publication, the command leaves
 
 ## Tool adapters
 
-- **Codex and Antigravity** can load a local project's shared `AGENTS.md`. Add the output of `instructions` to that file and put the correct launcher and project root in its example commands. Open the same local directory in each tool.
+- **Codex** Open the study folder as a local project or start the CLI from that directory. Add the output of `instructions` to its `AGENTS.md` and replace the sample prefix with `python <app-path>/raws.pyz --root <study-path>`.
+- **Antigravity** Open the same study folder in Local mode and keep it as the only active folder for this project. In a fresh session, verify the actual terminal directory before running the same launcher and root. Read the preceding task with `resume TASK_ID` to verify the handoff from Codex.
 - **Other assistants** can use the same shared entry point via their own rule file or launch prompt. The adapter is the documented CLI and the JSON it returns.
 
 Before sharing a context with a hosted assistant, review what will leave your machine. `resume` prints your local context and handoff notes to stdout. Follow the host tool's permissions and account terms when deciding which notes it may read. [Codex project rules](https://learn.chatgpt.com/docs/agent-configuration/agents-md) · [Antigravity project rules](https://antigravity.google/docs/rules/)

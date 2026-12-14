@@ -26,4 +26,4 @@ jobs:
       - run: python -B -m unittest discover -s tests -v
       - run: python tools/build.py
       - run: python tools/release_check.py --app .local/dist/raws.pyz
-      - run: python examples/run_demo.py .local/dist/raws.pyz
+      - run: python tools/render_demo.py .local/dist/raws.pyz --check

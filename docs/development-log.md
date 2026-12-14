@@ -13,6 +13,8 @@ This repository generalizes a locally tested collaboration protocol. The source 
 - [x] Validate CLI, packaging, restart and concurrent operation in the local Windows environment.
 - [x] Review publication files, dependencies and documentation.
 - [x] Prepare local release materials and assess the application.
+- [x] Prepare bilingual first-release landing pages, an original logo and a terminal SVG from a verified synthetic run.
+- [x] Verify the newcomer walkthrough, assess all local Git history and prepare the formal distribution files.
 - [ ] Owner approval, first public release and hosted CI verification.
 
 ## Continuation
@@ -28,3 +30,11 @@ The reviewed bundle ran in a fresh Python environment created with `venv --witho
 The Git index and bundle are checked by `tools/release_check.py`. The privacy scan supplements manual review of all release files. [Dependency and license review](dependencies.md)
 
 The first public release, hosted CI runs on Windows/Linux/macOS, a live Office session, and native Linux/macOS validation are pending. No live AI service or private study data is required to run the synthetic demonstration.
+
+## Formal release verification
+
+The Windows/Python 3.12 automated suite now includes SVG safety and commit identity checks. Of 19 tests, 18 passed and one hard-link fixture was skipped because the environment could not create a hard link. A fresh environment without installed packages ran the standalone application and the documented manual handoff. That workflow completed both tasks and cleared their locks.
+
+The executable demo ran against the release bundle. It blocked the stale publish with exit code 1, preserved the simulated external edit, retried from the new baseline and verified two asset versions. Final status was two completed tasks, one intentionally blocked task and zero active locks. A fresh run reproduced the checked-in SVG. The graphics were also reviewed in a local browser preview. The Mermaid source is checked into both READMEs for GitHub rendering.
+
+The release gate checks tracked sources, the allowlisted SVG files, all local commit identities and accessible history, and the exact contents of the application and source archives. Current application behavior is limited to the local workspace contract. Native Linux/macOS, the GitHub-hosted matrix and real Office operation remain pending.
