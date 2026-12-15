@@ -25,7 +25,7 @@ This fictional study starts with three reading times. Analyst publishes a note, 
 
 ![Recorded CLI output showing a handoff, a rejected stale write, successful retry, two verified assets, and zero active locks](docs/media/terminal-demo.svg)
 
-For a new project, place the standalone `raws.pyz` in your current directory. Use a locally built copy or obtain it from the release assets when published:
+For a new project, place the standalone `raws.pyz` in your current directory. Use a locally built copy or [download it from the v0.1.0 release](https://github.com/xzq-les/research-agent-workspace/releases/tag/v0.1.0):
 
 ```console
 python raws.pyz --version
@@ -34,6 +34,8 @@ python raws.pyz --root study resume
 ```
 
 [Walk through your first manual handoff](docs/guide.md#install-and-initialize) · [Reproduce the terminal graphic](docs/demo.md)
+
+Tried the synthetic demo or a local handoff? Share your environment, the workflow you attempted, and what worked or failed in [Issues](https://github.com/xzq-les/research-agent-workspace/issues). Use synthetic or redacted examples only.
 
 ## Architecture
 
@@ -85,6 +87,7 @@ flowchart TD
 - **Does it sync between computers or call a model API?** It coordinates assistants on one trusted local filesystem. Model sessions, accounts, and cross-device sync are handled by other tools.
 - **Does it run peer review?** The reviewer supplies the assessment. The CLI records the verdict and verifies which published bytes it applies to.
 - **What can the locks protect?** Windows uses exclusive handles for existing files. POSIX locks are advisory, and each file publishes separately. A conflicting or interrupted publication appears in the task history. [Conflict and recovery guide](docs/guide.md#interrupted-publication)
-- **Which platforms were tested?** Windows/Python 3.12 was exercised locally. The Windows hard-link fixture was skipped when the environment refused to create it. Native Linux and macOS, GitHub-hosted CI, and live Office testing are pending. [Verification details](docs/development-log.md#formal-release-verification)
+- **What if Windows reports `WinError 206`?** Use a shorter workspace or source extraction path. The v0.1.0 demo can exceed Windows path limits when run from a deeply nested folder.
+- **Which platforms were tested?** The [hosted CI run](https://github.com/xzq-les/research-agent-workspace/actions/runs/49278119580) completed successfully on Windows, Ubuntu and macOS with Python 3.11 and 3.12. The matrix runs the unit-test suite, builds the app, checks the release package and verifies the demo graphic. A local Windows hard-link fixture was previously skipped when the environment refused to create it. Successful CI does not establish support for every filesystem or Office client. Live Office testing remains unverified. [Verification details](docs/development-log.md#public-release-verification)
 
 [Architecture details](docs/architecture.md) · [Roadmap](ROADMAP.md) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md)

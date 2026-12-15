@@ -25,7 +25,7 @@ python examples/run_demo.py .local/dist/raws.pyz --transcript
 
 ![实际 CLI 摘录，包含任务交接、冲突拦截、接续发布、两项资产核验和零活动锁](docs/media/terminal-demo.svg)
 
-要新建自己的项目，可将本地构建的 `raws.pyz` 放在当前目录。公开发行后也可从发行附件获取：
+要新建自己的项目，可将本地构建的 `raws.pyz` 放在当前目录，也可从 [v0.1.0 发行页下载](https://github.com/xzq-les/research-agent-workspace/releases/tag/v0.1.0)：
 
 ```console
 python raws.pyz --version
@@ -34,6 +34,8 @@ python raws.pyz --root study resume
 ```
 
 [手动完成第一次交接](docs/guide.md#install-and-initialize) · [复现终端演示图](docs/demo.md)
+
+运行过虚构示例或尝试过本地交接？欢迎在 [Issues](https://github.com/xzq-les/research-agent-workspace/issues) 说明运行环境、尝试的流程、成功或失败的步骤。请只使用虚构或脱敏示例。
 
 ## 系统架构
 
@@ -85,6 +87,7 @@ flowchart TD
 - **可以跨设备同步或调用模型 API 吗？** 本工具用于同一个可信的本地文件系统。模型会话、账号和跨设备同步由其他工具处理。
 - **会自动同行评审吗？** 复核者提供结论，CLI 记录结论并绑定到具体发布版本。
 - **锁能保护哪些操作？** Windows 写入已有文件时使用独占句柄。POSIX 锁是建议性锁，多个文件逐一发布。版本冲突和未完成的发布可以从任务记录查到。 [冲突与恢复指南](docs/guide.md#interrupted-publication)
-- **哪些平台已实测？** 本地验收覆盖 Windows 和 Python 3.12。本机拒绝创建硬链接夹具，因此跳过该项。原生 Linux、macOS、GitHub 托管 CI 和真实 Office 客户端留待验证。 [验收细节](docs/development-log.md#formal-release-verification)
+- **Windows 出现 `WinError 206` 怎么办？** 请改用路径较短的工作区或解压目录。v0.1.0 在层级很深的目录运行演示时可能触及 Windows 路径长度限制。
+- **验证了哪些平台？** [GitHub 托管 CI](https://github.com/xzq-les/research-agent-workspace/actions/runs/49278119580) 在 Windows、Ubuntu、macOS 的 Python 3.11 和 3.12 六种环境中均成功完成任务，执行单元测试、程序构建、发行检查和演示图一致性验证。此前本地 Windows 因环境拒绝创建硬链接而跳过对应测试。CI 成功不代表已验证所有文件系统或 Office 客户端。真实 Office 交互仍待验证。 [验收细节](docs/development-log.md#public-release-verification)
 
 [架构详情](docs/architecture.md) · [路线图](ROADMAP.md) · [贡献指南](CONTRIBUTING.md) · [安全说明](SECURITY.md)

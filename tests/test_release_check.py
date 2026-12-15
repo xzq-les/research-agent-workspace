@@ -34,6 +34,9 @@ class ReleaseCheckTests(unittest.TestCase):
         self.assertTrue(public_name("docs/media/terminal-demo.svg"))
         self.assertFalse(public_name("docs/media/unreviewed.svg"))
         self.assertFalse(public_name("docs/media/video.gif"))
+        self.assertTrue(public_name(".github/ISSUE_TEMPLATE/feature.md"))
+        self.assertTrue(public_name(".github/ISSUE_TEMPLATE/trial-feedback.md"))
+        self.assertFalse(public_name(".github/ISSUE_TEMPLATE/unreviewed.md"))
 
     def test_svg_review_checks_elements_attributes_and_decoded_text(self):
         name = "docs/media/logo.svg"

@@ -18,6 +18,7 @@ DIR_ENTRIES = {
 }
 GITHUB_ENTRIES = {
     ".github/workflows/check.yml", ".github/pull_request_template.md", ".github/ISSUE_TEMPLATE/bug.md",
+    ".github/ISSUE_TEMPLATE/feature.md", ".github/ISSUE_TEMPLATE/trial-feedback.md",
 }
 SVG_ENTRIES = {"docs/media/logo.svg", "docs/media/terminal-demo.svg"}
 SVG_TAGS = {"svg", "title", "desc", "rect", "path", "circle", "g", "text"}

@@ -6,4 +6,6 @@ Portable path checks reject traversal, reserved names, raw write targets, altern
 
 The tool itself makes no network requests. Local state can contain research text, filenames, fingerprints and file backups. Exclude `.raws/` and private research folders from commits and sync. Send only approved context to hosted assistants. Deleting a task from an external system does not remove its local copies.
 
-For a suspected vulnerability, use the maintainer's private vulnerability reporting channel once it is enabled on the repository. If it is unavailable, request a private contact without posting exploit details or confidential files in a public issue. Provide version, operating system, and a minimized example using synthetic files. The initial release line is 0.1.x.
+For a suspected vulnerability, look for **Report a vulnerability** under [Security → Advisories](https://github.com/xzq-les/research-agent-workspace/security/advisories). Use that private form when available. If the button is unavailable, open an [Issue](https://github.com/xzq-les/research-agent-workspace/issues/new) asking for a confidential contact route. Keep technical details and attachments out of the public request.
+
+In the private report, include the version, operating system and a minimized example using synthetic files. Keep manuscripts, original data, credentials and personal information out of the report. The initial release line is 0.1.x.

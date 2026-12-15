@@ -2,9 +2,11 @@
 
 ## Install and initialize
 
-Check that `python --version` reports 3.11 or higher and that `python -c "import sqlite3"` succeeds. Build the application with `python tools/build.py`, or use a reviewed `raws.pyz` attached to a release when one is available. Run the file with Python. The bundle contains the application and license. A fresh virtual environment can run it without installing packages.
+Check that `python --version` reports 3.11 or higher and that `python -c "import sqlite3"` succeeds. Build the application with `python tools/build.py`, or [download `raws.pyz` from v0.1.0](https://github.com/xzq-les/research-agent-workspace/releases/tag/v0.1.0) and check it against the attached `SHA256SUMS.txt`. Run the file with Python. The bundle contains the application and license. A fresh virtual environment can run it without installing packages.
 
 Pick an explicit local folder. Keep one active workspace root per agent session. If you use Git in the study folder, include `.raws/` and your private data directories in that repository's ignore rules before staging any files. `init` does not edit agent configuration or Git settings.
+
+On Windows, keep the workspace and source extraction path short. A deeply nested directory can cause `WinError 206` because v0.1.0 creates nested working copies. Retry in a fresh workspace under a shorter path and preserve any existing work.
 
 The examples below spell out the cross-platform Python invocation. Run them from the source repository, or use an absolute path to the application. Replace sample task IDs with those printed by `begin`.
 
